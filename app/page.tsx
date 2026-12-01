@@ -137,6 +137,7 @@ export default function Home() {
             <div data-reveal>
               <p className="kicker">{hasBuild ? "04" : "03"} — The people</p>
               <h2>Our Team</h2>
+              <p className="team-hint">Swipe to meet everyone <span aria-hidden="true">&rarr;</span></p>
             </div>
             <ul className="team">
               {team.map((m, i) => (
