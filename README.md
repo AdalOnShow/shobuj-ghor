@@ -38,10 +38,14 @@ All text is in `lib/content.ts`. Team and build data are JSON files in `data/`.
 
 ### Team members
 
-1. Edit `data/team.json`. Each entry is `{ "name": "...", "roll": "..." }`, in display order.
-2. Save each member's original photo as `photos/team/<roll>.jpg`, e.g. `photos/team/265883.jpg`. JPG, PNG, WebP and HEIC all work.
-3. Run `npm run photos`. This writes a small 480×480 WebP to `public/team/<roll>.webp`.
-4. Run `npm run build`. A card shows the photo automatically when `public/team/<roll>.webp` exists.
+1. Edit `data/team.json`. Entries are in display order:
+   ```json
+   { "name": "Sharif Adal", "roll": "265883", "photo": "sharif.jpg" }
+   ```
+   `photo` is optional. Without it, the photo file must be named by roll number, e.g. `265883.jpg`.
+2. Save the original photos in `photos/team/`. JPG, PNG, WebP and HEIC all work.
+3. Run `npm run photos`. This writes a small 480×480 WebP of each photo to `public/team/`, e.g. `public/team/sharif.webp`.
+4. Run `npm run build`. A card shows its photo automatically once the matching WebP exists.
 
 ### How We Built It
 

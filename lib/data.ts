@@ -15,9 +15,18 @@ function photoUrl(folder: string, name: string): string | null {
   return existsSync(path.join(publicDir, rel)) ? `/${rel}` : null;
 }
 
+type RawMember = { name: string; roll: string; photo?: string };
+
+/** `photo` in team.json is optional; without it the photo file is expected to be named by roll. */
 export function getTeam(): Member[] {
-  return teamData.map((m) => ({ ...m, photo: photoUrl("team", m.roll) }));
+  return (teamData as RawMember[]).map((m) => ({
+    name: m.name,
+    roll: m.roll,
+    photo: photoUrl("team", stripExt(m.photo ?? m.roll)),
+  }));
 }
+
+const stripExt = (file: string) => file.replace(/\.[a-z0-9]+$/i, "");
 
 type RawStep = { title: string; body: string; photo?: string };
 
@@ -25,6 +34,6 @@ export function getBuildSteps(): BuildStep[] {
   return (buildData.steps as RawStep[]).map((s) => ({
     title: s.title,
     body: s.body,
-    photo: s.photo ? photoUrl("build", s.photo) : null,
+    photo: s.photo ? photoUrl("build", stripExt(s.photo)) : null,
   }));
 }
