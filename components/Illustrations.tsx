@@ -1,4 +1,5 @@
 // Decorative line drawings. No photos here: real photos come only from the team.
+import type { CSSProperties } from "react";
 
 /** Hoop-house ribs receding into the distance, drawn as light strokes behind the hero. */
 export function HoopHouse({ className }: { className?: string }) {
@@ -22,22 +23,27 @@ export function HoopHouse({ className }: { className?: string }) {
             />
           );
         })}
-        {/* purlins along the length */}
-        <path d="M380 115 L 588 3" opacity="0.7" />
-        <path d="M185 220 L 420 140" opacity="0.5" />
-        <path d="M575 220 L 718 140" opacity="0.5" />
+        {/* Sunlight rays streaming down from above (drawn top to bottom so the
+            dash flow runs downward). Purlins double as rays. */}
+        <path className="hero-ray" d="M588 3 L 380 115" opacity="0.7" />
+        <path className="hero-ray" d="M420 140 L 185 220" opacity="0.5" />
+        <path className="hero-ray" d="M718 140 L 575 220" opacity="0.5" />
+        <path className="hero-ray" d="M700 0 L 540 190" opacity="0.6" />
+        <path className="hero-ray" d="M830 10 L 680 200" opacity="0.45" />
         {/* ground */}
         <path d="M40 420 H 880" opacity="0.6" />
         <path d="M120 420 L 392 308" opacity="0.4" />
         <path d="M640 420 L 794 308" opacity="0.4" />
       </g>
-      {/* seedling rows */}
+      {/* seedling rows — each sways gently, staggered */}
       <g stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.8">
-        {[200, 260, 320, 380, 440, 500, 560].map((x) => (
+        {[200, 260, 320, 380, 440, 500, 560].map((x, i) => (
           <g key={x} transform={`translate(${x} 412)`}>
-            <path d="M0 0 V -18" />
-            <path d="M0 -10 C -10 -12 -12 -20 -12 -22 C -4 -22 0 -16 0 -10" />
-            <path d="M0 -14 C 9 -16 11 -24 11 -26 C 3 -26 0 -20 0 -14" />
+            <g className="seedling" style={{ "--d": `${i * 0.45}s` } as CSSProperties}>
+              <path d="M0 0 V -18" />
+              <path d="M0 -10 C -10 -12 -12 -20 -12 -22 C -4 -22 0 -16 0 -10" />
+              <path d="M0 -14 C 9 -16 11 -24 11 -26 C 3 -26 0 -20 0 -14" />
+            </g>
           </g>
         ))}
       </g>
