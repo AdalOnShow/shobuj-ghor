@@ -228,6 +228,38 @@ a {
   animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+/* Mouse tilt for the hero glass card: the wrapper tilts toward the cursor
+   and a soft highlight follows it. Mouse only; touch devices see nothing. */
+.hero-tilt {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+}
+
+.hero-tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.16),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .hero-tilt:hover::after {
+    opacity: 1;
+  }
+}
+
 .eyebrow {
   font-size: 0.85rem;
   letter-spacing: 0.02em;
@@ -694,6 +726,38 @@ a {
   }
 }
 
+/* Greenhouse-effect diagram, alive like the hero art: the sun pulses,
+   sunlight flows into the house, trapped heat rises along the roof. */
+.ge-sun {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sun-pulse 3s ease-in-out infinite alternate;
+}
+
+.ge-ray {
+  stroke-dasharray: 8 8;
+  animation: ray-flow 1.8s linear infinite;
+}
+
+.ge-heat {
+  animation: heat-flow 3s linear infinite;
+}
+
+@keyframes sun-pulse {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 1.07;
+  }
+}
+
+@keyframes heat-flow {
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+
 html.js [data-reveal] {
   opacity: 0;
   transform: translateY(18px);
@@ -728,6 +792,21 @@ html.js [data-reveal].is-visible {
     animation: none;
   }
   .hero-ray {
+    stroke-dasharray: none;
+  }
+  .hero-tilt {
+    transform: none;
+    transition: none;
+  }
+  .hero-tilt::after {
+    display: none;
+  }
+  .ge-sun,
+  .ge-ray,
+  .ge-heat {
+    animation: none;
+  }
+  .ge-ray {
     stroke-dasharray: none;
   }
 }

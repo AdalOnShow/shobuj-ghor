@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Reveal from "@/components/Reveal";
+import HeroTilt from "@/components/HeroTilt";
 import TeamCarousel from "@/components/TeamCarousel";
 import { GreenhouseEffect, HoopHouse } from "@/components/Illustrations";
 import { objective, site, whatIs, why } from "@/lib/content";
@@ -47,6 +48,7 @@ export default function Home() {
         <section className="hero">
           <HoopHouse className="hero-art" />
           <div className="wrap hero-wrap">
+          <HeroTilt>
           <div className="hero-card glass-dark">
             <p className="eyebrow">{site.college}</p>
             <h1>
@@ -62,6 +64,7 @@ export default function Home() {
               <a className="btn btn-ghost" href="#what">What is a greenhouse?</a>
             </div>
           </div>
+          </HeroTilt>
           </div>
         </section>
 

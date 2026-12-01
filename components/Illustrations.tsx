@@ -64,7 +64,7 @@ export function GreenhouseEffect({ className }: { className?: string }) {
         Sunlight passes through the transparent roof and walls; the heat stays trapped inside.
       </title>
       {/* sun */}
-      <g stroke="var(--sun)" strokeWidth="2" strokeLinecap="round">
+      <g className="ge-sun" stroke="var(--sun)" strokeWidth="2" strokeLinecap="round">
         <circle cx="42" cy="38" r="16" fill="var(--sun)" />
         {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
           <line
@@ -77,11 +77,11 @@ export function GreenhouseEffect({ className }: { className?: string }) {
           />
         ))}
       </g>
-      {/* sunlight rays entering */}
+      {/* sunlight rays entering — dashes flow from the sun into the house */}
       <g stroke="var(--sun)" strokeWidth="2.5" strokeLinecap="round" fill="var(--sun)">
-        <line x1="66" y1="58" x2="148" y2="168" />
+        <line className="ge-ray" x1="66" y1="58" x2="148" y2="168" />
         <path d="M148 168 l-2 -11 l-8 6 z" />
-        <line x1="78" y1="46" x2="214" y2="176" />
+        <line className="ge-ray" x1="78" y1="46" x2="214" y2="176" />
         <path d="M214 176 l-3 -11 l-7 7 z" />
       </g>
       {/* structure */}
@@ -94,7 +94,7 @@ export function GreenhouseEffect({ className }: { className?: string }) {
       />
       <path d="M180 64 V226 M60 128 H300" stroke="var(--green-700)" strokeWidth="1.25" opacity="0.45" />
       {/* trapped heat: rises, bounces off the roof, stays in */}
-      <g stroke="var(--heat)" strokeWidth="2" fill="none" strokeLinecap="round" strokeDasharray="5 5">
+      <g className="ge-heat" stroke="var(--heat)" strokeWidth="2" fill="none" strokeLinecap="round" strokeDasharray="5 5">
         <path d="M112 206 C 104 186 120 172 112 150 L 120 134" />
         <path d="M250 206 C 242 186 258 172 250 150 L 242 134" />
         <path d="M136 132 C 160 112 200 112 224 132" />
@@ -104,11 +104,13 @@ export function GreenhouseEffect({ className }: { className?: string }) {
       </g>
       {/* plants */}
       <g stroke="var(--green-600)" strokeWidth="2" fill="none" strokeLinecap="round">
-        {[130, 180, 230].map((x) => (
+        {[130, 180, 230].map((x, i) => (
           <g key={x} transform={`translate(${x} 226)`}>
-            <path d="M0 0 V -22" />
-            <path d="M0 -12 C -12 -14 -14 -24 -14 -26 C -4 -26 0 -18 0 -12" fill="var(--green-600)" />
-            <path d="M0 -16 C 11 -18 13 -28 13 -30 C 4 -30 0 -22 0 -16" fill="var(--green-600)" />
+            <g className="seedling" style={{ "--d": `${i * 0.5}s` } as CSSProperties}>
+              <path d="M0 0 V -22" />
+              <path d="M0 -12 C -12 -14 -14 -24 -14 -26 C -4 -26 0 -18 0 -12" fill="var(--green-600)" />
+              <path d="M0 -16 C 11 -18 13 -28 13 -30 C 4 -30 0 -22 0 -16" fill="var(--green-600)" />
+            </g>
           </g>
         ))}
       </g>
