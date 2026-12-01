@@ -28,9 +28,10 @@ Requires Node.js 20 or newer.
 npm install
 npm run dev      # http://localhost:3000
 npm run build    # static site written to out/
+npm start        # serve the built static site at http://localhost:3000
 ```
 
-To preview the production build: `npx serve out`.
+`npm start` serves the static export from `out/`; `next start` is not supported with `output: "export"`.
 
 ## Updating content
 
@@ -38,14 +39,13 @@ All text is in `lib/content.ts`. Team and build data are JSON files in `data/`.
 
 ### Team members
 
-1. Edit `data/team.json`. Entries are in display order:
+1. Edit `data/team.json`. Entries are in display order and use the student's roll number to match the photo:
    ```json
-   { "name": "Sharif Adal", "roll": "265883", "photo": "sharif.jpg" }
+   { "name": "Sharif Adal", "roll": "265883" }
    ```
-   `photo` is optional. Without it, the photo file must be named by roll number, e.g. `265883.jpg`.
-2. Save the original photos in `photos/team/`. JPG, PNG, WebP and HEIC all work.
-3. Run `npm run photos`. This writes a small 480×480 WebP of each photo to `public/team/`, e.g. `public/team/sharif.webp`.
-4. Run `npm run build`. A card shows its photo automatically once the matching WebP exists.
+2. Save each original photo in `photos/team/` using its roll number as the filename, e.g. `photos/team/265883.jpg`. JPG, PNG, WebP and HEIC all work.
+3. Run `npm run photos`. This writes a small 480×480 WebP to `public/team/265883.webp`.
+4. Run `npm run build` to verify the roster and images.
 
 ### How We Built It
 
@@ -61,7 +61,7 @@ Add steps to `data/build.json` in order:
 
 Put the original photo at `photos/build/step-1.jpg` and run `npm run photos`. That writes `public/build/step-1.webp`. While `steps` is empty, the section and its menu link stay hidden.
 
-Original photos in `photos/` are git-ignored to keep the repo small. Only the optimized WebP files in `public/` are committed.
+Original photos in `photos/` are git-ignored to keep the repo small. The optimized WebP files in `public/` are committed and served directly by the static site.
 
 ## QR code
 
