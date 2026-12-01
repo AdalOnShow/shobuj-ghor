@@ -1,15 +1,11 @@
 import type { CSSProperties } from "react";
 import Reveal from "@/components/Reveal";
+import TeamCarousel from "@/components/TeamCarousel";
 import { GreenhouseEffect, HoopHouse } from "@/components/Illustrations";
 import { objective, site, whatIs, why } from "@/lib/content";
 import { getBuildSteps, getTeam } from "@/lib/data";
 
 const delay = (i: number) => ({ "--d": `${(i % 3) * 80}ms` }) as CSSProperties;
-
-function initials(name: string) {
-  const parts = name.trim().split(/\s+/);
-  return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
-}
 
 export default function Home() {
   const team = getTeam();
@@ -139,32 +135,7 @@ export default function Home() {
               <h2>Our Team</h2>
               <p className="team-hint">Swipe to meet everyone <span aria-hidden="true">&rarr;</span></p>
             </div>
-            <ul className="team">
-              {team.map((m, i) => (
-                <li key={m.roll} className="member" data-reveal style={delay(i)}>
-                  <div className="member-photo-wrap">
-                    {m.photo ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        className="member-photo"
-                        src={m.photo}
-                        alt={m.name}
-                        width={480}
-                        height={480}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ) : (
-                      <div className="member-photo member-initials" aria-hidden="true">
-                        {initials(m.name)}
-                      </div>
-                    )}
-                  </div>
-                  <p className="member-name">{m.name}</p>
-                  <p className="member-roll">Roll {m.roll}</p>
-                </li>
-              ))}
-            </ul>
+            <TeamCarousel members={team} />
           </div>
         </section>
 

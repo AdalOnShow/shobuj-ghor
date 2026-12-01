@@ -425,7 +425,8 @@ a {
   margin-top: 6px;
 }
 
-/* Team — on phones a swipeable carousel: 3 cards in view, swipe left/right for the rest. */
+/* Team — on phones a 3D carousel: one big card on top, two smaller cards
+   below on the sides; swiping brings a side card up to the top. */
 
 .team-hint {
   margin: 10px 0 0;
@@ -436,26 +437,86 @@ a {
 .team {
   list-style: none;
   margin: 28px 0 0;
-  padding: 0 0 8px;
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-.team::-webkit-scrollbar {
-  display: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  perspective: 1000px;
 }
 
 .member {
-  flex: 0 0 calc((100% - 24px) / 3);
-  scroll-snap-align: start;
+  display: none;
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 8px 8px 14px;
+  transition:
+    scale 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    rotate 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* The featured card: big, centred on top. */
+.member.is-active {
+  display: block;
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 66%;
+  animation: card-rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* The side cards: smaller, tilted away in 3D, sitting below the top card. */
+.member.is-prev,
+.member.is-next {
+  display: block;
+  scale: 0.94;
+  animation: card-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.member.is-prev {
+  grid-column: 1;
+  rotate: y 12deg;
+  transform-origin: left center;
+}
+
+.member.is-next {
+  grid-column: 2;
+  rotate: y -12deg;
+  transform-origin: right center;
+}
+
+.team-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.team-nav-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--green-700);
+  background: var(--white);
+  color: var(--green-800);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding-bottom: 2px;
+}
+
+.team-nav-btn:active {
+  background: var(--green-100);
+}
+
+.team-nav-count {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  min-width: 44px;
+  text-align: center;
 }
 
 .member-photo-wrap {
@@ -578,6 +639,32 @@ a {
   }
 }
 
+/* A side card rising up to become the featured top card. */
+@keyframes card-rise {
+  from {
+    opacity: 0.4;
+    translate: 0 18px;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+/* A new side card entering the carousel. */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
 html.js [data-reveal] {
   opacity: 0;
   transform: translateY(18px);
@@ -603,26 +690,36 @@ html.js [data-reveal].is-visible {
     transform: none;
     transition: none;
   }
+  .member {
+    animation: none;
+    transition: none;
+  }
 }
 
 /* ---------- Larger screens ---------- */
 
 @media (min-width: 480px) {
-  .team-hint {
+  .team-hint,
+  .team-nav {
     display: none;
   }
   .team {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
-    overflow: visible;
-    scroll-snap-type: none;
-    padding-bottom: 0;
+    perspective: none;
   }
   .member {
-    flex: none;
-    scroll-snap-align: none;
+    display: block;
+    scale: none;
+    rotate: none;
+    animation: none;
+    transition: none;
     padding: 10px 10px 16px;
+  }
+  .member.is-active {
+    grid-column: auto;
+    justify-self: auto;
+    width: auto;
   }
 }
 
