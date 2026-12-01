@@ -141,22 +141,24 @@ export default function Home() {
             <ul className="team">
               {team.map((m, i) => (
                 <li key={m.roll} className="member" data-reveal style={delay(i)}>
-                  {m.photo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      className="member-photo"
-                      src={m.photo}
-                      alt={m.name}
-                      width={480}
-                      height={480}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ) : (
-                    <div className="member-photo member-initials" aria-hidden="true">
-                      {initials(m.name)}
-                    </div>
-                  )}
+                  <div className="member-photo-wrap">
+                    {m.photo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        className="member-photo"
+                        src={m.photo}
+                        alt={m.name}
+                        width={480}
+                        height={480}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : (
+                      <div className="member-photo member-initials" aria-hidden="true">
+                        {initials(m.name)}
+                      </div>
+                    )}
+                  </div>
                   <p className="member-name">{m.name}</p>
                   <p className="member-roll">Roll {m.roll}</p>
                 </li>
