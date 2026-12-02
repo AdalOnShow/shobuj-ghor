@@ -11,6 +11,9 @@ function initials(name: string) {
 /**
  * Mobile: 3D carousel — one big card on top, two smaller cards below on the
  * sides. Swipe (or the arrows) brings a side card up to the top.
+ * The carousel does NOT wrap around: the first member has no previous card
+ * and the last member has no next card, so the last member never shows up
+ * next to the first one.
  * Desktop (480px and up): the same list renders as a plain grid (see CSS).
  */
 export default function TeamCarousel({ members }: { members: Member[] }) {
@@ -19,9 +22,9 @@ export default function TeamCarousel({ members }: { members: Member[] }) {
   const n = members.length;
   if (n === 0) return null;
 
-  const prev = (index - 1 + n) % n;
-  const next = (index + 1) % n;
-  const go = (dir: 1 | -1) => setIndex((i) => (i + dir + n) % n);
+  const prev = index === 0 ? null : index - 1;
+  const next = index === n - 1 ? null : index + 1;
+  const go = (dir: 1 | -1) => setIndex((i) => Math.min(n - 1, Math.max(0, i + dir)));
 
   return (
     <div
@@ -73,6 +76,7 @@ export default function TeamCarousel({ members }: { members: Member[] }) {
           type="button"
           className="team-nav-btn"
           onClick={() => go(-1)}
+          disabled={index === 0}
           aria-label="Previous teammate"
         >
           ‹
@@ -84,6 +88,7 @@ export default function TeamCarousel({ members }: { members: Member[] }) {
           type="button"
           className="team-nav-btn"
           onClick={() => go(1)}
+          disabled={index === n - 1}
           aria-label="Next teammate"
         >
           ›

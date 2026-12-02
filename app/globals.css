@@ -543,6 +543,11 @@ a {
   background: var(--green-100);
 }
 
+.team-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
 .team-nav-count {
   font-size: 0.95rem;
   color: var(--ink-soft);
