@@ -165,6 +165,12 @@ export default function Home() {
           <p>
             {site.department} · {site.year}
           </p>
+          <p className="footer-credit">
+            Website created by{" "}
+            <a href="https://sharifadal.me/" target="_blank" rel="noopener noreferrer">
+              Sharif Adal
+            </a>
+          </p>
         </div>
       </footer>
     </>

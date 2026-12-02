@@ -658,6 +658,23 @@ a {
   margin-left: 6px;
 }
 
+.footer-credit {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(185, 211, 191, 0.25);
+}
+
+.footer-credit a {
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-credit a:hover {
+  color: #d8eedc;
+}
+
 /* ---------- Motion ---------- */
 
 @keyframes rise {
