@@ -852,6 +852,17 @@ html.js [data-reveal].is-visible {
     grid-column: auto;
     justify-self: auto;
     width: auto;
+    animation: none;
+  }
+  /* Carousel leftovers must not leak into the desktop grid: is-prev/is-next
+     keep their column pin + 3D tilt from the mobile rules (higher
+     specificity), which pushed the last member onto its own row. */
+  .member.is-prev,
+  .member.is-next {
+    grid-column: auto;
+    scale: none;
+    rotate: none;
+    animation: none;
   }
 }
 
