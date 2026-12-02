@@ -4,7 +4,7 @@ import path from "node:path";
 import teamData from "@/data/team.json";
 import buildData from "@/data/build.json";
 
-export type Member = { name: string; roll: string; photo: string | null };
+export type Member = { name: string; roll: string; photo: string | null; core?: boolean };
 export type BuildStep = { title: string; body: string; photo: string | null };
 
 const publicDir = path.join(process.cwd(), "public");
@@ -15,7 +15,7 @@ function photoUrl(folder: string, name: string): string | null {
   return existsSync(path.join(publicDir, rel)) ? `/${rel}` : null;
 }
 
-type RawMember = { name: string; roll: string; photo?: string };
+type RawMember = { name: string; roll: string; photo?: string; core?: boolean };
 
 /** `photo` in team.json is optional; without it the photo file is expected to be named by roll. */
 export function getTeam(): Member[] {
@@ -23,6 +23,7 @@ export function getTeam(): Member[] {
     name: m.name,
     roll: m.roll,
     photo: photoUrl("team", stripExt(m.photo ?? m.roll)),
+    core: m.core ?? false,
   }));
 }
 

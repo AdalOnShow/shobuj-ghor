@@ -552,10 +552,28 @@ a {
 }
 
 .member-photo-wrap {
+  position: relative;
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: var(--radius-sm);
   background: var(--green-100);
+}
+
+.member-core-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  background: var(--green-800);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 5px 9px;
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
 }
 
 .member-photo {

@@ -60,6 +60,7 @@ export default function TeamCarousel({ members }: { members: Member[] }) {
                     {initials(m.name)}
                   </div>
                 )}
+                {m.core ? <span className="member-core-badge">Core</span> : null}
               </div>
               <p className="member-name">{m.name}</p>
               <p className="member-roll">Roll {m.roll}</p>

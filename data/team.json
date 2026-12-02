@@ -1,8 +1,8 @@
 [
-  { "name": "Sharif Adal", "roll": "265883" },
-  { "name": "Atatur Hoque Ullash", "roll": "265920" },
-  { "name": "Imteaz Ahmed", "roll": "273267" },
-  { "name": "Sadia Akter Lipi", "roll": "265891" },
+  { "name": "Sharif Adal", "roll": "265883", "core": true },
+  { "name": "Atatur Hoque Ullash", "roll": "265920", "core": true },
+  { "name": "Imteaz Ahmed", "roll": "273267", "core": true },
+  { "name": "Sadia Akter Lipi", "roll": "265891", "core": true },
   { "name": "Umme Faruka Jimta", "roll": "273264" },
   { "name": "Sahariar Hossain Sifat", "roll": "265913" },
   { "name": "Syed Md Iftiad Bin Bulu", "roll": "265918" },
